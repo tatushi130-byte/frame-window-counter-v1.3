@@ -1,0 +1,268 @@
+{
+	"geode": "6.0.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091"
+	},
+	"version": "v1.3.0",
+	"id": "tatushi130-byte.frame-window-counter",
+	"name": "Frame Window Counter",
+	"developer": "tatus (yyyyy888)",
+	"description": "Frame window counter by tatus (yyyyy888). Shows the number of frames between your clicks: a 10-row histogram whose frame ranges you set yourself, plus last/avg/min/max, CPS and consistency. In a level, open the pause menu and press 'FW Settings'.",
+	"settings": {
+		"t-about": {
+			"type": "title",
+			"name": "Frame Window Counter - by tatus (yyyyy888)",
+			"description": "Counts the frames between your clicks. Tip: open this page in a level from the pause menu button 'FW Settings'."
+		},
+		"t-display": {
+			"type": "title",
+			"name": "Display",
+			"description": "What is shown on screen while you play."
+		},
+		"show-histogram": {
+			"type": "bool",
+			"name": "Histogram (left side)",
+			"default": true,
+			"description": "10-row table on the left. Each row counts how many click-to-click windows fell inside that row's frame range. Resets every attempt."
+		},
+		"show-stats": {
+			"type": "bool",
+			"name": "Stats (bottom right)",
+			"default": true,
+			"description": "Last window, average, min, max, CPS and consistency. Avg/min/max/CPS only appear while you spam (clicks closer than the Burst gap)."
+		},
+		"scale": {
+			"type": "float",
+			"name": "Scale",
+			"default": 0.45,
+			"min": 0.2,
+			"max": 1.5,
+			"control": {
+				"slider": true
+			},
+			"description": "Size of the on-screen text."
+		},
+		"opacity": {
+			"type": "int",
+			"name": "Opacity",
+			"default": 200,
+			"min": 20,
+			"max": 255,
+			"control": {
+				"slider": true
+			},
+			"description": "How see-through the on-screen text is. 255 = solid."
+		},
+		"t-count": {
+			"type": "title",
+			"name": "Counting",
+			"description": "How frames are measured."
+		},
+		"mode": {
+			"type": "string",
+			"name": "Frame unit",
+			"description": "Physics (TPS): time between clicks x TPS (recommended). Render frames: counts frames actually drawn on screen.",
+			"default": "Physics (TPS)",
+			"one-of": [
+				"Physics (TPS)",
+				"Render frames"
+			]
+		},
+		"tps": {
+			"type": "int",
+			"name": "Physics TPS",
+			"description": "Physics ticks per second used to turn time into frames. Default 240.",
+			"default": 240,
+			"min": 30,
+			"max": 1000
+		},
+		"samples": {
+			"type": "int",
+			"name": "Samples",
+			"description": "How many recent windows are used for Avg / Min / Max / CPS / Consistency.",
+			"default": 20,
+			"min": 3,
+			"max": 100,
+			"control": {
+				"slider": true
+			}
+		},
+		"gap-ms": {
+			"type": "int",
+			"name": "Burst gap (ms)",
+			"description": "A pause longer than this ends the spam burst and restarts Avg/Min/Max/CPS. The histogram still counts every window.",
+			"default": 400,
+			"min": 100,
+			"max": 2000,
+			"control": {
+				"slider": true
+			}
+		},
+		"t-rows": {
+			"type": "title",
+			"name": "Histogram rows (set your own ranges)",
+			"description": "Row 1 is the bottom row, row 10 the top. A window counts in the first row that contains it. 'to' = 0 means no limit (e.g. 50+). Changes apply instantly."
+		},
+		"b1-min": {
+			"type": "int",
+			"name": "Row 1: from (frames)",
+			"description": "First frame count that belongs to row 1.",
+			"default": 1,
+			"min": 1,
+			"max": 1000
+		},
+		"b1-max": {
+			"type": "int",
+			"name": "Row 1: to (frames)",
+			"description": "Last frame count in row 1. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 1,
+			"min": 0,
+			"max": 1000
+		},
+		"b2-min": {
+			"type": "int",
+			"name": "Row 2: from (frames)",
+			"description": "First frame count that belongs to row 2.",
+			"default": 2,
+			"min": 1,
+			"max": 1000
+		},
+		"b2-max": {
+			"type": "int",
+			"name": "Row 2: to (frames)",
+			"description": "Last frame count in row 2. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 2,
+			"min": 0,
+			"max": 1000
+		},
+		"b3-min": {
+			"type": "int",
+			"name": "Row 3: from (frames)",
+			"description": "First frame count that belongs to row 3.",
+			"default": 3,
+			"min": 1,
+			"max": 1000
+		},
+		"b3-max": {
+			"type": "int",
+			"name": "Row 3: to (frames)",
+			"description": "Last frame count in row 3. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 3,
+			"min": 0,
+			"max": 1000
+		},
+		"b4-min": {
+			"type": "int",
+			"name": "Row 4: from (frames)",
+			"description": "First frame count that belongs to row 4.",
+			"default": 4,
+			"min": 1,
+			"max": 1000
+		},
+		"b4-max": {
+			"type": "int",
+			"name": "Row 4: to (frames)",
+			"description": "Last frame count in row 4. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 4,
+			"min": 0,
+			"max": 1000
+		},
+		"b5-min": {
+			"type": "int",
+			"name": "Row 5: from (frames)",
+			"description": "First frame count that belongs to row 5.",
+			"default": 5,
+			"min": 1,
+			"max": 1000
+		},
+		"b5-max": {
+			"type": "int",
+			"name": "Row 5: to (frames)",
+			"description": "Last frame count in row 5. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 6,
+			"min": 0,
+			"max": 1000
+		},
+		"b6-min": {
+			"type": "int",
+			"name": "Row 6: from (frames)",
+			"description": "First frame count that belongs to row 6.",
+			"default": 7,
+			"min": 1,
+			"max": 1000
+		},
+		"b6-max": {
+			"type": "int",
+			"name": "Row 6: to (frames)",
+			"description": "Last frame count in row 6. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 8,
+			"min": 0,
+			"max": 1000
+		},
+		"b7-min": {
+			"type": "int",
+			"name": "Row 7: from (frames)",
+			"description": "First frame count that belongs to row 7.",
+			"default": 9,
+			"min": 1,
+			"max": 1000
+		},
+		"b7-max": {
+			"type": "int",
+			"name": "Row 7: to (frames)",
+			"description": "Last frame count in row 7. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 10,
+			"min": 0,
+			"max": 1000
+		},
+		"b8-min": {
+			"type": "int",
+			"name": "Row 8: from (frames)",
+			"description": "First frame count that belongs to row 8.",
+			"default": 11,
+			"min": 1,
+			"max": 1000
+		},
+		"b8-max": {
+			"type": "int",
+			"name": "Row 8: to (frames)",
+			"description": "Last frame count in row 8. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 15,
+			"min": 0,
+			"max": 1000
+		},
+		"b9-min": {
+			"type": "int",
+			"name": "Row 9: from (frames)",
+			"description": "First frame count that belongs to row 9.",
+			"default": 16,
+			"min": 1,
+			"max": 1000
+		},
+		"b9-max": {
+			"type": "int",
+			"name": "Row 9: to (frames)",
+			"description": "Last frame count in row 9. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 49,
+			"min": 0,
+			"max": 1000
+		},
+		"b10-min": {
+			"type": "int",
+			"name": "Row 10: from (frames)",
+			"description": "First frame count that belongs to row 10.",
+			"default": 50,
+			"min": 1,
+			"max": 1000
+		},
+		"b10-max": {
+			"type": "int",
+			"name": "Row 10: to (frames)",
+			"description": "Last frame count in row 10. 0 = no limit (shown as \"from+\", e.g. 50+). If smaller than \"from\", the two are swapped.",
+			"default": 0,
+			"min": 0,
+			"max": 1000
+		}
+	}
+}
